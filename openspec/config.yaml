@@ -1,36 +1,41 @@
 schema: spec-driven
 
 context: |
-  Tech stack: TypeScript, Node.js (≥20.19.0), ESM modules
-  Package manager: pnpm
-  CLI framework: Commander.js
+  This repository is an AI-oriented project template for ERP, desktop, and knowledge-base products.
+  Read PROJECT.md for the real project context and AGENTS.md for collaboration rules.
+  The template is technology-neutral until the project explicitly selects its stack.
 
-  Product language:
-  - Write OpenSpec proposals and specs in user-facing product behavior language
-  - Requirements should describe the experience, observable behavior, and product contract
-  - Avoid implementation-negative SHALL statements when a positive user outcome can express the same rule
-  - Put internal mechanisms in design.md or tasks.md unless the mechanism is itself part of the user-facing contract
+  Architecture boundaries:
+  - Keep domain rules independent from UI, persistence, desktop shells, and vendor SDKs.
+  - Put stable API and event contracts in packages/contracts.
+  - Keep authentication, authorization, audit, and data ownership explicit.
+  - Treat model output and external documents as untrusted input.
+  - Use docs/responsibility/responsibility-map.md as the ownership index.
+  - Every real capability has one primary responsibility area; AI agents are executors, never owners.
 
-  Cross-platform requirements:
-  - This tool runs on macOS, Linux, AND Windows
-  - Always use path.join() or path.resolve() for file paths - never hardcode slashes
-  - Never assume forward-slash path separators
-  - Tests must use path.join() for expected path values, not hardcoded strings
-  - Consider case sensitivity differences in file systems
+  Delivery requirements:
+  - Database changes require migration, compatibility, rollback or recovery, and verification plans.
+  - Desktop changes must address supported operating systems, local data, permissions, and updates.
+  - Knowledge retrieval must preserve source permissions and citations.
+  - Do not turn placeholders or examples into product requirements.
 
 rules:
   specs:
-    - Include scenarios for Windows path handling when dealing with file paths
-    - Requirements involving paths must specify cross-platform behavior
-    - Prefer user-facing product behavior and observable outcomes over internal implementation mechanics
-    - Include HOW details only when the mechanism is part of the product contract
-    - If we generate artifacts, specify deletion/modification by explicit list lookup, not pattern matching
-  tasks:
-    - Add Windows CI verification as a task when changes involve file paths
-    - Include cross-platform testing considerations
+    - Describe observable user or system behavior, not implementation preferences.
+    - Identify the primary responsibility area and any areas affected through contracts, data, UI, or operations.
+    - Include permission, tenant, organization, and data-scope behavior when relevant.
+    - Include failure, recovery, concurrency, and compatibility scenarios when relevant.
+    - For knowledge features, specify source permissions, indexing freshness, and citation behavior.
+    - For desktop features, specify offline and cross-platform behavior when relevant.
   design:
-    - Document any platform-specific behavior or limitations
-    - Prefer Node.js path module over string manipulation for paths
-    - Use existing constants and lists - don't invent detection mechanisms
-    - Prefer explicit lookups over pattern matching or regex
-    - If we generate it, we track it by name in a constant
+    - Document module boundaries, data ownership, trust boundaries, and alternatives considered.
+    - Name the primary area, affected areas, owners, shared contracts, execution order, and compatibility window.
+    - Identify migrations, rollback or recovery, observability, and security risks.
+    - Keep vendor-specific code behind adapters unless it is part of the product contract.
+  tasks:
+    - Give each task one primary responsibility area and keep cross-area work in explicit, ordered tasks.
+    - Include build or type-check, lint, tests, functional verification, and impact checks.
+    - Include migration and rollback verification for data changes.
+    - Include authorization and audit verification for sensitive operations.
+    - Update responsibility documents only when ownership, boundaries, contracts, data, dependencies, operations, or key risks change.
+    - Do not mark work complete while required quality gates are unavailable or failing.
