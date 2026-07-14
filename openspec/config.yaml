@@ -1,7 +1,7 @@
 schema: spec-driven
 
 context: |
-  This repository is an AI-oriented project template for ERP, desktop, and knowledge-base products.
+  This repository is an AI-oriented project template for small and medium-sized projects across product types.
   Read PROJECT.md for the real project context and AGENTS.md for collaboration rules.
   The template is technology-neutral until the project explicitly selects its stack.
 
@@ -10,10 +10,15 @@ context: |
   - Put stable API and event contracts in packages/contracts.
   - Keep authentication, authorization, audit, and data ownership explicit.
   - Treat model output and external documents as untrusted input.
-  - Use docs/responsibility/responsibility-map.md as the ownership index.
-  - Every real capability has one primary responsibility area; AI agents are executors, never owners.
+  - Use PROJECT.md and docs/architecture/module-boundaries.md as the module-boundary index.
+  - Every change has one primary module and explicitly lists affected modules and shared boundaries.
 
   Delivery requirements:
+  - Classify work as L0 read-only, L1 local, L2 general behavior change, or L3 high risk; use the highest matching risk.
+  - File count alone does not trigger OpenSpec or full-repository validation.
+  - Create or update a change for observable behavior, core flows, APIs, databases, permissions, cross-area contracts, or migrations.
+  - Local fixes that do not change observable behavior do not require a new change.
+  - Validate the affected module first; expand to consumers or the full repository for shared contracts/configuration, lockfiles, build/release paths, or unclear impact.
   - Database changes require migration, compatibility, rollback or recovery, and verification plans.
   - Desktop changes must address supported operating systems, local data, permissions, and updates.
   - Knowledge retrieval must preserve source permissions and citations.
@@ -22,20 +27,21 @@ context: |
 rules:
   specs:
     - Describe observable user or system behavior, not implementation preferences.
-    - Identify the primary responsibility area and any areas affected through contracts, data, UI, or operations.
+    - Identify the primary module and any modules affected through contracts, data, UI, or operations.
     - Include permission, tenant, organization, and data-scope behavior when relevant.
     - Include failure, recovery, concurrency, and compatibility scenarios when relevant.
     - For knowledge features, specify source permissions, indexing freshness, and citation behavior.
     - For desktop features, specify offline and cross-platform behavior when relevant.
   design:
     - Document module boundaries, data ownership, trust boundaries, and alternatives considered.
-    - Name the primary area, affected areas, owners, shared contracts, execution order, and compatibility window.
+    - Name the primary module, affected modules, shared contracts, execution order, and compatibility window.
     - Identify migrations, rollback or recovery, observability, and security risks.
     - Keep vendor-specific code behind adapters unless it is part of the product contract.
   tasks:
-    - Give each task one primary responsibility area and keep cross-area work in explicit, ordered tasks.
-    - Include build or type-check, lint, tests, functional verification, and impact checks.
+    - Give each task one primary module and keep cross-module work in explicit, ordered tasks.
+    - Include affected-scope build or type-check, lint, tests, functional verification, and impact checks.
+    - Expand verification to known consumers or the full repository for shared contracts, shared configuration, lockfiles, build/release paths, or unclear impact.
     - Include migration and rollback verification for data changes.
     - Include authorization and audit verification for sensitive operations.
-    - Update responsibility documents only when ownership, boundaries, contracts, data, dependencies, operations, or key risks change.
-    - Do not mark work complete while required quality gates are unavailable or failing.
+    - Update project or module-boundary documents only when module responsibilities, contracts, authoritative data, dependency direction, or operations change.
+    - Do not mark work complete while required quality gates are failing; report unavailable or unconfigured gates explicitly instead of claiming success.

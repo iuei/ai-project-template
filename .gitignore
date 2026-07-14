@@ -25,6 +25,7 @@ Thumbs.db
 
 # Node.js / 前端
 node_modules/
+.npm-cache/
 .pnpm-store/
 .yarn/
 .pnp.*
