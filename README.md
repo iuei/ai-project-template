@@ -30,6 +30,8 @@ AI 可以快速修改大量代码，但如果缺少稳定上下文和责任边�
 
 ```text
 .
+├─ .agents/skills/               可选的项目共享 Skill
+├─ .ai/                          当前状态与最近任务交接
 ├─ apps/                         可独立运行的 Web、桌面端和管理端
 │  ├─ web/
 │  ├─ desktop/
@@ -54,6 +56,7 @@ AI 可以快速修改大量代码，但如果缺少稳定上下文和责任边�
 ├─ openspec/                     项目规格和变更
 ├─ PROJECT.md                    项目事实
 ├─ AGENTS.md                     AI 开发约束
+├─ CLAUDE.md                     Claude Code 规则桥接入口
 ├─ SECURITY.md                   安全基线
 └─ CONTRIBUTING.md               贡献与验收规则
 ```
@@ -66,6 +69,8 @@ AI 可以快速修改大量代码，但如果缺少稳定上下文和责任边�
 |---|---|
 | [PROJECT.md](PROJECT.md) | 填写项目目标、技术栈、领域、外部系统和非功能要求 |
 | [AGENTS.md](AGENTS.md) | AI 开始任务前必须遵守的全局规则 |
+| [Claude Code 入口](CLAUDE.md) | 导入 `AGENTS.md`，不维护第二份规则正文 |
+| [多 Agent 协作入口](.ai/README.md) | 当前状态、最近交接和项目共享 Skill 导航 |
 | [项目文档导航](docs/README.md) | 架构、产品、数据、桌面、知识库和安全文档入口 |
 | [模块边界](docs/architecture/module-boundaries.md) | 真实模块职责、公共入口、权威数据和依赖方向 |
 | [OpenSpec 配置](openspec/config.yaml) | 项目规格、设计和任务规则 |
@@ -148,10 +153,11 @@ AI 可以快速修改大量代码，但如果缺少稳定上下文和责任边�
 
 ### 6. 创建第一个真实 OpenSpec change
 
-`openspec/specs/` 当前为空，不包含示例 Spec。安装 OpenSpec CLI：
+`openspec/specs/` 当前为空，不包含示例 Spec。安装本模板已验证的 OpenSpec CLI 版本并核对结果：
 
 ```bash
-npm install -g @fission-ai/openspec@latest
+npm install -g @fission-ai/openspec@1.6.0
+openspec --version
 ```
 
 如需运行 `openspec init` 或 `openspec update`，先检查其计划写入内容，避免覆盖本模板已有的 `AGENTS.md` 和 `openspec/config.yaml`。
@@ -229,13 +235,7 @@ npm install -g @fission-ai/openspec@latest
 
 ## 当前状态
 
-- 技术栈：尚未选择。
-- 真实业务模块：尚未定义。
-- 模块边界：尚未定义真实业务或技术模块。
-- 示例 Spec：无。
-- build/lint/test：尚未配置，当前不适用。
-
-完成技术选型后，应立即更新本节、`PROJECT.md` 和对应开发文档。
+当前进度、任务和阻塞统一记录在 [`.ai/STATUS.md`](.ai/STATUS.md)；稳定的项目目标、技术栈、模块边界和非功能要求以 [`PROJECT.md`](PROJECT.md) 为准。
 
 ## License
 

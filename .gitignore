@@ -16,7 +16,9 @@ Thumbs.db
 *.swo
 
 # AI 工具本地状态
-.agents/
+.agents/*
+!.agents/skills/
+!.agents/skills/**
 .claude/
 .codex/
 .cursor/

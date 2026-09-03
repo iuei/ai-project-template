@@ -25,4 +25,4 @@
 
 ## 可选项目共享 Skill
 
-`.ai/skills/` 是项目内可共享 Skill 的可选扩展位置。它不修改任何 Agent 的全局配置，也不要求所有 Agent 自动发现或执行同一种格式；详情见 [skills/README.md](skills/README.md)。
+`.agents/skills/` 是项目内可共享 Skill 的可选扩展位置。它不修改任何 Agent 的全局配置，也不要求所有 Agent 自动发现或执行同一种格式；详情见 [共享 Skill 说明](../.agents/skills/README.md)。
