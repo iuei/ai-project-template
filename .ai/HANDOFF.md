@@ -4,9 +4,15 @@
 
 ## 最近交接
 
-- 状态：已完成模板协作基线；当前没有需要继续的业务任务。
-- 已完成：建立 `.ai/` 状态、交接和可选项目 Skill 入口；规则继续复用 `AGENTS.md`、`PROJECT.md`、架构文档、OpenSpec 与 ADR。
-- 验证：OpenSpec 严格校验、Markdown 标题与关键引用检查、Git diff 空白检查均已通过；项目尚未配置 build、lint 或测试命令。
+- 日期与处理 Agent：2026-09-03，Codex。
+- 任务/范围：加固 Claude Code、Codex 与 DeepSeek Harness 的项目入口、共享 Skill 路径、状态边界和安全门禁。
+- 分支：`main`。
+- 实现基准提交：`09f3e7b`（多 Agent 入口与安全规则实现）。
+- 关联 change：`harden-multi-agent-template`。
+- 工作区：最终交接 checkpoint 后为 clean。
+- 状态：实现和受影响范围验证已完成；当前没有需要继续的业务任务。
+- 已完成：增加 `CLAUDE.md` 规则桥接；迁移 `.agents/skills/`；固定 OpenSpec 版本；收敛状态来源；补充安装和生产就绪门禁。
+- 验证：OpenSpec 严格校验、Claude 导入断言、Skill ignore 行为、OpenSpec 版本和 Markdown 内部链接检查均通过；项目尚未配置 build、lint 或测试命令。
 - 下一步：派生为真实项目时，先填写 `PROJECT.md`，再创建对应真实需求的 OpenSpec change。
 - 已知风险：本模板尚未选择技术栈，因此没有可运行的 build、lint 或测试命令。
 
