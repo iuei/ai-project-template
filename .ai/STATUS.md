@@ -1,17 +1,17 @@
 # 项目状态
 
-> 最后更新：2026-09-03
+> 最后更新：2026-11-28
 
 ## 当前项目阶段
 
-长期项目阶段以 `PROJECT.md` 的“基本信息”为准；本文件只保存当前进度、任务与阻塞。当前仍是模板基线阶段，等待派生为真实项目。
+模板 1.0.0 基座化完成，等待派生为真实项目。长期项目阶段以 `PROJECT.md` 的“基本信息”为准；本文件只保存当前进度、任务与阻塞。
 
 ## 已完成内容
 
-- 已提供项目事实、AI 开发规则、模块边界、ADR、OpenSpec 和安全/验收文档骨架。
-- 已完成风险分级开发流程优化（`optimize-risk-based-development-workflow`）。
-- 已建立轻量多 Agent 协作层：共享状态、交接入口和可选项目 Skill 约定。
-- 已补充 Claude Code 规则入口、可发现的共享 Skill 路径、固定工具版本与安全门禁。
+- 模板治理内核：项目事实、AI 规则、模块边界、ADR、OpenSpec、安全与验收文档骨架。
+- 风险分级开发流程与轻量多 Agent 协作层（Claude Code / Codex / DeepSeek Harness）。
+- 1.0.0 基座化：归档 3 个模板自身 change 并沉淀长期规格；新增 `VERSION`、`CHANGELOG.md` 和升级指南；新增 `scripts/init-project.mjs` 与 `scripts/check-template.mjs`；新增模板质量 CI。
+- 修正 `LICENSE` 版权主体，清理 `.DS_Store` 与无意义 `.gitkeep`。
 
 ## 当前进行中的任务
 
@@ -25,5 +25,5 @@
 
 ## 已知问题
 
-- 当前无实施阻塞。技术栈、业务边界和非功能目标等长期未决事实见 `PROJECT.md`。
-- build/typecheck、lint/format、测试和 CI 尚未配置；当前对技术中立模板不适用。
+- 模板技术中立，不含 build/typecheck、lint、测试和运行时 CI；派生项目必须自行初始化。
+- 模板治理规格保留在 `openspec/specs/`；派生项目可用 `node scripts/init-project.mjs --drop-template-specs` 清理。

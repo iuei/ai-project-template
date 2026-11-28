@@ -1,0 +1,21 @@
+name: Template Quality
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate OpenSpec
+        run: npx --yes @fission-ai/openspec@1.6.0 validate --all --strict
+
+      - name: Check template links and secrets
+        run: node scripts/check-template.mjs --skip-openspec

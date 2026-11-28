@@ -24,6 +24,9 @@ Thumbs.db
 .cursor/
 .opencode/
 .trae/
+.runtime/
+.dsh/
+.omx/
 
 # Node.js / 前端
 node_modules/
@@ -42,6 +45,12 @@ build/
 out/
 coverage/
 *.tsbuildinfo
+
+# JVM / .NET 构建产物
+.gradle/
+obj/
+*.class
+*.iml
 
 # Python
 __pycache__/

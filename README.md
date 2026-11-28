@@ -1,8 +1,26 @@
 # AI Project Template
 
+> 模板版本：[VERSION](VERSION)（当前 `1.0.0`）· 变更记录：[CHANGELOG.md](CHANGELOG.md) · 升级指南：[docs/upgrading-template.md](docs/upgrading-template.md)
+
 面向中小型项目的 AI 协作开发模板，为不同技术栈和产品形态提供统一的项目上下文、模块边界、规格流程与质量约束。
 
 模板适用于 Web 应用、桌面软件、企业管理系统、知识库以及它们的组合形态；提供工程边界、OpenSpec 规格流程、安全基线和文档骨架，不预设虚构业务，不附带示例 Spec，也不绑定 Electron、Tauri、React、Vue、Node.js、Python、Rust 或具体数据库。
+
+## 快速开始（推荐）
+
+```bash
+# 1. 复制为独立项目（不要复制 .git）
+rsync -a --exclude .git <模板路径>/ <新项目路径>/
+cd <新项目路径>
+
+# 2. 初始化：填写项目名、选择保留模块、重置协作状态
+node scripts/init-project.mjs
+
+# 3. 检查链接、模板残留与敏感信息（清理完占位后再用 --strict 作为门禁）
+node scripts/check-template.mjs
+```
+
+初始化脚本只做安全、可逆的整理；技术栈、架构和质量门禁仍需按 [新项目创建流程.md](新项目创建流程.md) 人工确认。
 
 ## 模板解决什么问题
 
@@ -26,12 +44,26 @@ AI 可以快速修改大量代码，但如果缺少稳定上下文和责任边�
 - 模块边界和规格随真实业务生长，不使用演示模块填充空白。
 - 未完成受影响范围必需的构建、lint、测试和影响检查，不视为交付完成；高风险或影响不明时升级到消费者或全仓验证。
 
+## 适用场景
+
+| 场景 | 适配度 | 说明 |
+| --- | --- | --- |
+| Web 后台 / 管理台 / SaaS | 高 | 目录、权限、审计、验收和规格流程齐全 |
+| 企业管理系统 / ERP | 高 | 金额、权限、迁移和审计约束现成 |
+| 知识库 / RAG | 高 | 摄取、索引、检索、引用边界已定义 |
+| AI Agent 应用 | 较高 | 含 Prompt 注入防护与来源引用；模型评测需自建 |
+| 桌面应用 | 较高 | 含桌面分层与更新约束；无脚手架 |
+| 移动端 / CLI / 数据工程 / 超大型 monorepo | 一般或较低 | 缺少对应专项约束与发布模板，需要自行补充 |
+
+技术中立意味着模板不提供可运行脚手架；每次派生都必须完成技术栈与质量门禁初始化。
+
 ## 目录结构
 
 ```text
 .
 ├─ .agents/skills/               可选的项目共享 Skill
 ├─ .ai/                          当前状态与最近任务交接
+├─ .github/                      模板质量 CI 与协作文档
 ├─ apps/                         可独立运行的 Web、桌面端和管理端
 │  ├─ web/
 │  ├─ desktop/
@@ -50,7 +82,7 @@ AI 可以快速修改大量代码，但如果缺少稳定上下文和责任边�
 │  ├─ knowledge/                 摄取、索引、检索和引用
 │  └─ config/                    配置 schema 与校验
 ├─ infra/                        数据库、迁移和部署资产
-├─ scripts/                      经审查的工程脚本
+├─ scripts/                      工程脚本（init-project.mjs / check-template.mjs）
 ├─ tests/                        跨模块集成、端到端和验收测试
 ├─ docs/                         项目长期知识
 ├─ openspec/                     项目规格和变更
@@ -58,7 +90,11 @@ AI 可以快速修改大量代码，但如果缺少稳定上下文和责任边�
 ├─ AGENTS.md                     AI 开发约束
 ├─ CLAUDE.md                     Claude Code 规则桥接入口
 ├─ SECURITY.md                   安全基线
-└─ CONTRIBUTING.md               贡献与验收规则
+├─ CONTRIBUTING.md               贡献与验收规则
+├─ VERSION                       模板版本
+├─ CHANGELOG.md                  模板变更记录
+├─ docs/upgrading-template.md    模板升级指南
+└─ 新项目创建流程.md             人工初始化手册
 ```
 
 目录是默认边界建议，不是强制技术选型。真实项目启动时应删除不需要的空模块，不要保留没有消费者的占位包。
@@ -78,6 +114,8 @@ AI 可以快速修改大量代码，但如果缺少稳定上下文和责任边�
 | [发布准备](docs/checklists/release-readiness.md) | 发布、迁移、安全和运行检查 |
 
 ## 启动真实项目
+
+> 推荐先运行 `node scripts/init-project.mjs` 完成项目名、空模块和协作状态的自动整理，再按下面步骤处理需要人工决策的部分（技术栈、架构、首个 change）。
 
 ### 快速概览
 
@@ -153,11 +191,12 @@ AI 可以快速修改大量代码，但如果缺少稳定上下文和责任边�
 
 ### 6. 创建第一个真实 OpenSpec change
 
-`openspec/specs/` 当前为空，不包含示例 Spec。安装本模板已验证的 OpenSpec CLI 版本并核对结果：
+`openspec/specs/` 保存模板治理能力的长期规格（多 Agent 协作、兼容性与风险分级）；派生项目可保留，或运行 `node scripts/init-project.mjs --drop-template-specs` 清理。使用本模板已验证的 OpenSpec CLI 版本，任选一种方式：
 
 ```bash
-npm install -g @fission-ai/openspec@1.6.0
-openspec --version
+npx @fission-ai/openspec@1.6.0 validate --all --strict   # 推荐：不全局安装
+npm install --save-dev @fission-ai/openspec@1.6.0         # Node 项目
+npm install -g @fission-ai/openspec@1.6.0                 # 仅在明确需要时
 ```
 
 如需运行 `openspec init` 或 `openspec update`，先检查其计划写入内容，避免覆盖本模板已有的 `AGENTS.md` 和 `openspec/config.yaml`。
@@ -232,6 +271,10 @@ openspec --version
 - 全局布局、基础组件和基础设施完成；
 - 每个可独立验收的能力完成；
 - 数据迁移或大型重构开始前。
+
+## 模板升级
+
+派生项目通过 `template` 远程同步治理层更新，不合并业务代码和项目事实。完整流程、文件清单与冲突策略见 [docs/upgrading-template.md](docs/upgrading-template.md)。
 
 ## 当前状态
 

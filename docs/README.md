@@ -13,5 +13,6 @@
 - `decisions/`：架构决策记录（ADR）。
 - `development/`：开发、测试和发布流程。
 - `checklists/`：完成定义和发布准备。
+- `upgrading-template.md`：派生项目同步模板治理层更新的流程。
 
 `PROJECT.md` 是当前项目事实摘要；这里保存需要展开说明的长期文档。
